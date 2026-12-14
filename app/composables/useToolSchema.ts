@@ -30,7 +30,7 @@ export function useToolSchema(): void {
       'url':                 'https://weaver.yanawa.io/',
       'applicationCategory': 'UtilitiesApplication',
       'operatingSystem':     'Web',
-      'softwareVersion':     '1.0.0',
+      'softwareVersion':     '1.0.1',
       'isAccessibleForFree': true,
       'image':               '/og-image.png',
       'featureList':         [

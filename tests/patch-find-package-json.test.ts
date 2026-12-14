@@ -93,6 +93,22 @@ test('keeps createRequire when it shares the node:module import', () => {
   expect(next).not.toMatch(/import\s*\{[^}]*\bfindPackageJSON\b[^}]*\}\s*from\s*['"]node:module['"]/)
 })
 
+test('leaves a package that already defines findPackageJSON alone', () => {
+  /** nuxtseo-shared ships this shape. The name is not imported from node:module. */
+  const upstream = `import * as nodeModule from "node:module";
+function findPackageJSON(specifier, base) {
+  return nodeModule.findPackageJSON(specifier, base);
+}
+export { findPackageJSON };
+`
+
+  // Make sure the rewriter does not add a second function.
+  const { next, changed } = patchSource(upstream)
+
+  expect(changed).toBe(false)
+  expect(next).toBe(upstream)
+})
+
 test('moves a helper that was inserted between import statements', () => {
   // Rewrite the legacy patched module.
   const { next, changed } = patchSource(legacy)

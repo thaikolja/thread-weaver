@@ -41,7 +41,7 @@ const heading = readFileSync(join(root, 'CHANGELOG.md'), 'utf8').match(/^## (v\d
 const runtime = readFileSync(join(root, 'nuxt.config.ts'), 'utf8').match(/const THREAD_WEAVER_VERSION: string = '([^']+)'/)?.[1]
 
 /** The package, changelog, and runtime must all name the same release. */
-test('the shipped version and the changelog heading are 1.0.0', () => {
+test('the shipped version and the changelog heading are 1.0.1', () => {
   /** A leftover 1.1.0 label fails this before the equality checks. */
   expect(manifest.version).not.toBe('1.1.0')
 
@@ -49,7 +49,7 @@ test('the shipped version and the changelog heading are 1.0.0', () => {
   expect(heading).not.toBe('v1.1.0')
 
   // The package version is the locked release.
-  expect(manifest.version).toBe('1.0.0')
+  expect(manifest.version).toBe('1.0.1')
 
   /** The heading has to name the same release as package.json. */
   expect(heading).toBe(`v${manifest.version}`)

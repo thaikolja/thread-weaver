@@ -21,7 +21,7 @@ import { existsSync } from 'node:fs'
 import { resolve }    from 'node:path'
 
 // The release string shown in the footer and in the schema.
-const THREAD_WEAVER_VERSION: string = '1.0.0'
+const THREAD_WEAVER_VERSION: string = '1.0.1'
 
 /** Docus `generate` output. Missing until `docs:build` has run. */
 const docsStaticDir = resolve(process.cwd(), 'docs/.output/public')
@@ -37,7 +37,8 @@ export default defineNuxtConfig({
     '@nuxt/a11y',
     '@nuxtjs/i18n',
     '@vueuse/nuxt/module',
-    'nuxt-qrcode'
+    'nuxt-qrcode',
+    '@nuxt/scripts'
   ],
 
   /** The in-app devtools panel stays off. */
@@ -75,7 +76,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      version: THREAD_WEAVER_VERSION ?? '1.0.0'
+      version: THREAD_WEAVER_VERSION ?? '1.0.1'
     }
   },
 
@@ -117,7 +118,6 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: [
-        'simple-analytics-vue',
         'vue-qrcode-reader'
       ]
     }
@@ -222,6 +222,22 @@ export default defineNuxtConfig({
         'https://github.com/thaikolja',
         'https://github.com/thaikolja/thread-weaver'
       ]
+    }
+  },
+
+  /**
+   * Simple Analytics. `defer: false` keeps the tag `async`, matching their snippet.
+   * The two data flags collect Do Not Track visits and report missing pages.
+   */
+  scripts: {
+    globals: {
+      simpleAnalytics: {
+        'src':              'https://scripts.simpleanalyticscdn.com/latest.js',
+        'async':            true,
+        'defer':            false,
+        'data-collect-dnt': 'true',
+        'data-detect-404':  'true'
+      }
     }
   },
 

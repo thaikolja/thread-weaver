@@ -8,6 +8,10 @@
     {
       "pattern":       "thread-weaver.kolja.codes",
       "custom_domain": true
+    },
+    {
+      "pattern":       "weaver.yanawa.io",
+      "custom_domain": true
     }
   ],
   "assets":             {

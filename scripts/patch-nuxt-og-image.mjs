@@ -226,12 +226,11 @@ export function patchSource(source) {
     return { next: source, changed: false }
   }
 
-  // Nothing in this file talks to the missing export.
-  if (!pullsNamedExport && !source.includes('function findPackageJSON') && !source.includes('findPackageJSON')) {
-    return { next: source, changed: false }
-  }
-
-  if (!pullsNamedExport && !source.includes('function findPackageJSON')) {
+  /**
+   * Newer @nuxtjs/seo ships its own finder and does not import the name.
+   * Rewriting that file declares findPackageJSON twice.
+   */
+  if (!pullsNamedExport && !functionBeforeImport) {
     return { next: source, changed: false }
   }
 

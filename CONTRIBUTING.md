@@ -27,7 +27,7 @@ If you change the page, use the control in a browser: type, switch platform, reo
 
 ## Version
 
-The release is **1.0.0**. Leave that number in `package.json` unless the maintainer asks for a bump. Do not tag or publish a GitHub Release unless they ask. Record user-visible changes in `CHANGELOG.md`.
+The release is **1.0.1**. Leave that number in `package.json` unless the maintainer asks for a bump. Do not tag or publish a GitHub Release unless they ask. Record user-visible changes in `CHANGELOG.md`.
 
 ## Docs
 

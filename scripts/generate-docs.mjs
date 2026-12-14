@@ -424,7 +424,7 @@ The switcher at the top right is labeled EN, DE, and ไทย. Those links open
 
 ## Version
 
-The project is version **1.0.0**. That is the production release. Leave \`package.json\` on that number unless the maintainer asks for a bump.
+The project is version **1.0.1**. That is the production release. Leave \`package.json\` on that number unless the maintainer asks for a bump.
 `)
 
   writePage('getting-started/installation.md', `---

@@ -5,6 +5,13 @@ New lines follow [Conventional Commits](https://www.conventionalcommits.org/en/v
 
 ## Unreleased
 
+- build(preview): serve the worker at weaver.yanawa.io as well
+
+## v1.0.1 — 2026-12-15
+
+- build(deps): update dependencies to the latest stable versions the toolchain can load
+- fix(build): skip the seo finder patch when the package already defines it
+- feat(analytics): load simple analytics through nuxt scripts
 - fix(ci): polyfill findPackageJSON so bun can load the seo modules
 - ci: drop the github actions workflows from the gitlab mirror
 - fix(dev): quiet the dev server seo warnings and failed first load
@@ -12,7 +19,7 @@ New lines follow [Conventional Commits](https://www.conventionalcommits.org/en/v
 - fix(qr): draw the phone code in the browser
 - fix(ui): close the qr layer from the keyboard
 - fix(ui): name the draft character count
-- build(preview): serve the worker at thread-weaver.kolja.codes
+- build(preview): serve the worker at weaver.yanawa.io
 
 ## v1.0.0 — 2026-11-03
 
